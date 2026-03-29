@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ELIXIR | Premium Café & Atelier</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0C0B0A;
+      color: #E9E3DA;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1E1C19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C6A15B;
+      border-radius: 6px;
+    }
+
+    /* reusable variables */
+    :root {
+      --gold: #C6A15B;
+      --gold-dark: #A47F3E;
+      --dark-bg: #0C0B0A;
+      --card-bg: #161412;
+      --border-light: #2A2622;
+      --transition: all 0.3s ease;
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ===== HEADER / NAV - FIXED, NEVER MOVES, REDUCED PADDING ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      transition: background 0.3s ease, backdrop-filter 0.3s ease, border-bottom 0.3s ease;
+      padding: 16px 0;
+      background: transparent;
+    }
+    header.scrolled {
+      background: rgba(12, 11, 10, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(198, 161, 91, 0.25);
+      padding: 16px 0;
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #E9E3DA 0%, #C6A15B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      font-size: 12px;
+      letter-spacing: 3px;
+      display: block;
+      font-weight: 400;
+      color: #C6A15B;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #F2EEE8;
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: 1px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--gold);
+      transition: 0.3s;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after {
+      width: 100%;
+    }
+    .hamburger {
+      display: none;
+      font-size: 26px;
+      color: #E9E3DA;
+      cursor: pointer;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.45)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .hero-content .pre-title {
+      font-size: 14px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 64px;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    .hero-content p {
+      font-size: 18px;
+      margin-bottom: 36px;
+      opacity: 0.9;
+    }
+    .btn-group {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary, .btn-outline {
+      padding: 12px 32px;
+      font-weight: 600;
+      border-radius: 40px;
+      transition: var(--transition);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #0C0B0A;
+      border: none;
+    }
+    .btn-primary:hover {
+      background: #dbb467;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px -12px rgba(198,161,91,0.4);
+    }
+    .btn-outline {
+      border: 1.5px solid var(--gold);
+      color: #E9E3DA;
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: var(--gold);
+      color: #0C0B0A;
+      transform: translateY(-3px);
+    }
+
+    /* section titles */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      text-align: center;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .section-sub {
+      text-align: center;
+      color: #C6A15B;
+      margin-bottom: 64px;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* About */
+    .about {
+      padding: 120px 0;
+      background: #0C0B0A;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-text h3 {
+      font-size: 32px;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 20px;
+    }
+    .about-text p {
+      margin-bottom: 24px;
+      color: #CBC3B5;
+      line-height: 1.7;
+    }
+    .signature {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--gold);
+    }
+    .about-img img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.6);
+      transition: 0.4s;
+      object-fit: cover;
+      height: 450px;
+    }
+    .about-img img:hover {
+      transform: scale(1.02);
+    }
+
+    /* MENU SECTION */
+    .menu {
+      padding: 100px 0;
+      background: #11100E;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .menu-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all 0.35s ease;
+      border: 1px solid var(--border-light);
+      backdrop-filter: blur(2px);
+    }
+    .menu-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(198,161,91,0.4);
+      box-shadow: 0 20px 30px -15px rgba(0,0,0,0.5);
+    }
+    .menu-img {
+      height: 210px;
+      overflow: hidden;
+    }
+    .menu-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+    .menu-card:hover .menu-img img {
+      transform: scale(1.05);
+    }
+    .menu-info {
+      padding: 28px 20px 28px;
+    }
+    .menu-info h3 {
+      font-size: 24px;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 8px;
+    }
+    .menu-desc {
+      color: #AFA79E;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .price {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(198,161,91,0.2);
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    /* GALLERY */
+    .gallery {
+      padding: 100px 0;
+      background: #0C0B0A;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .gallery-item {
+      border-radius: 24px;
+      overflow: hidden;
+      height: 280px;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      opacity: 0;
+      transition: 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+    .gallery-overlay span {
+      color: white;
+      font-weight: 500;
+      transform: translateY(10px);
+      transition: 0.3s;
+    }
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+    .gallery-item:hover .gallery-overlay span {
+      transform: translateY(0);
+    }
+
+    /* ===== TESTIMONIALS - SEAMLESS INFINITE LOOP SLIDER ===== */
+    .testimonials {
+      padding: 100px 0;
+      background: #11100E;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .testimonial-slider-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+    
+    .testimonial-track {
+      display: flex;
+      gap: 32px;
+      width: max-content;
+      animation: slideInfiniteLinear 30s linear infinite;
+      will-change: transform;
+    }
+    
+    .testimonial-slider-wrapper:hover .testimonial-track {
+      animation-play-state: paused;
+    }
+    
+    .testimonial-card {
+      background: #1A1815;
+      padding: 32px;
+      border-radius: 32px;
+      border: 1px solid #2C2823;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      width: 360px;
+      flex-shrink: 0;
+      backdrop-filter: blur(4px);
+    }
+    
+    .testimonial-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 20px -8px rgba(198,161,91,0.2);
+    }
+    
+    .testimonial-card i {
+      color: var(--gold);
+      font-size: 32px;
+      opacity: 0.7;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+    
+    .testimonial-card p {
+      font-style: italic;
+      margin-bottom: 24px;
+      line-height: 1.6;
+      color: #DFD9D0;
+    }
+    
+    .client h4 {
+      font-weight: 600;
+      font-size: 18px;
+      color: #E9E3DA;
+    }
+    
+    .client span {
+      font-size: 13px;
+      color: #C6A15B;
+    }
+    
+    @keyframes slideInfiniteLinear {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    
+    /* ========== REVEAL ANIMATIONS ========== */
+    .reveal {
+      opacity: 0;
+      transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .reveal.fade-up {
+      transform: translateY(40px);
+    }
+    .reveal.fade-down {
+      transform: translateY(-40px);
+    }
+    .reveal.fade-left {
+      transform: translateX(-40px);
+    }
+    .reveal.fade-right {
+      transform: translateX(40px);
+    }
+    .reveal.zoom-in {
+      transform: scale(0.92);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate(0) scale(1);
+    }
+    
+    /* Staggered delays for menu cards & gallery items */
+    .menu-card.reveal.is-visible {
+      transition-delay: 0.05s;
+    }
+    .menu-card:nth-child(2).reveal.is-visible {
+      transition-delay: 0.15s;
+    }
+    .menu-card:nth-child(3).reveal.is-visible {
+      transition-delay: 0.25s;
+    }
+    
+    .gallery-item.reveal.is-visible {
+      transition-delay: 0.05s;
+    }
+    .gallery-item:nth-child(2).reveal.is-visible {
+      transition-delay: 0.15s;
+    }
+    .gallery-item:nth-child(3).reveal.is-visible {
+      transition-delay: 0.25s;
+    }
+    .gallery-item:nth-child(4).reveal.is-visible {
+      transition-delay: 0.35s;
+    }
+    
+    /* CONTACT & RESERVATION */
+    .contact {
+      padding: 100px 0;
+      background: #0C0B0A;
+    }
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 24px;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .info-item i {
+      width: 48px;
+      height: 48px;
+      background: #1E1C19;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      font-size: 20px;
+      color: var(--gold);
+    }
+    .hours {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid #2A2622;
+    }
+    .hours p {
+      margin-bottom: 8px;
+    }
+    .reserve-form {
+      background: #161412;
+      padding: 36px;
+      border-radius: 32px;
+      border: 1px solid #2C2823;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      background: #22201D;
+      border: 1px solid #3A3530;
+      border-radius: 28px;
+      color: #F2EEE8;
+      font-size: 15px;
+      transition: 0.2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group textarea {
+      resize: vertical;
+    }
+    .reserve-form button {
+      width: 100%;
+      background: var(--gold);
+      border: none;
+      padding: 14px;
+      font-weight: 700;
+      border-radius: 40px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.25s;
+      color: #0C0B0A;
+    }
+    .reserve-form button:hover {
+      background: #e2b46a;
+      transform: scale(0.98);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #060505;
+      padding: 48px 0 24px;
+      text-align: center;
+      border-top: 1px solid #1E1C19;
+    }
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+    .social-icons a {
+      color: #E9E3DA;
+      font-size: 22px;
+      transition: 0.2s;
+    }
+    .social-icons a:hover {
+      color: var(--gold);
+    }
+    .copyright {
+      font-size: 13px;
+      color: #8F887F;
+    }
+
+    /* Adjust section scroll offset */
+    section {
+      scroll-margin-top: 75px;
+    }
+
+    /* responsive */
+    @media (max-width: 992px) {
+      .about-grid, .contact-wrapper {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .hero-content h1 {
+        font-size: 48px;
+      }
+      section {
+        scroll-margin-top: 70px;
+      }
+      .testimonial-card {
+        width: 320px;
+        padding: 28px;
+      }
+      .testimonial-track {
+        gap: 28px;
+      }
+    }
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+      .nav-links {
+        position: fixed;
+        top: 68px;
+        left: -100%;
+        background: #0C0B0A;
+        width: 80%;
+        height: calc(100vh - 68px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 50px;
+        gap: 32px;
+        transition: 0.3s;
+        backdrop-filter: blur(20px);
+        border-right: 1px solid var(--gold);
+        z-index: 999;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .container {
+        padding: 0 24px;
+      }
+      .section-title {
+        font-size: 32px;
+      }
+      .hero-content h1 {
+        font-size: 38px;
+      }
+      header {
+        padding: 12px 0;
+      }
+      header.scrolled {
+        padding: 12px 0;
+      }
+      .testimonial-card {
+        width: 280px;
+        padding: 24px;
+      }
+      .testimonial-track {
+        gap: 24px;
+      }
+      .menu-card.reveal.is-visible,
+      .menu-card:nth-child(2).reveal.is-visible,
+      .menu-card:nth-child(3).reveal.is-visible {
+        transition-delay: 0.05s; /* uniform on mobile to avoid complexity */
+      }
+    }
+    @media (max-width: 480px) {
+      .btn-group {
+        flex-direction: column;
+        gap: 14px;
+      }
+      .btn-primary, .btn-outline {
+        text-align: center;
+      }
+      .reserve-form {
+        padding: 24px;
+      }
+      .testimonial-card {
+        width: 260px;
+        padding: 20px;
+      }
+      .testimonial-track {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header id="header">
+  <div class="container nav-container">
+    <div class="logo">
+      ELIXIR <span>COFFEE ATELIER</span>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <i class="fas fa-bars"></i>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link">HOME</a></li>
+      <li><a href="#about" class="nav-link">STORY</a></li>
+      <li><a href="#menu" class="nav-link">MENU</a></li>
+      <li><a href="#gallery" class="nav-link">GALLERY</a></li>
+      <li><a href="#contact" class="nav-link">RESERVE</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content reveal fade-up">
+      <div class="pre-title">WELCOME TO THE ART OF COFFEE</div>
+      <h1>Where Elegance <br> Meets Aroma</h1>
+      <p>Handcrafted specialty coffee, curated pastries, and an atmosphere of timeless luxury.</p>
+      <div class="btn-group">
+        <a href="#menu" class="btn-primary">DISCOVER MENU</a>
+        <a href="#contact" class="btn-outline">RESERVE A TABLE</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal fade-right">
+          <h3>Beyond coffee — a sensory ritual</h3>
+          <p>Elixir is a sanctuary for connoisseurs, where every cup tells a story of origin, roast mastery, and refined taste. Our beans are ethically sourced from high-altitude farms, roasted in small batches to preserve delicate notes.</p>
+          <p>Inspired by European grand cafes and minimalist luxury, we craft an intimate space where time slows down and flavors ascend.</p>
+          <p class="signature">— Arturo M., Head Roaster</p>
+        </div>
+        <div class="about-img reveal fade-left">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Premium coffee bar">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="menu">
+    <div class="container">
+      <div class="reveal fade-up">
+        <h2 class="section-title">Signature Selection</h2>
+        <div class="section-sub">— Artisan Creations —</div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card reveal zoom-in">
+          <div class="menu-img"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Golden Latte"></div>
+          <div class="menu-info">
+            <div class="badge">BESTSELLER</div>
+            <h3>Golden Turmeric Latte</h3>
+            <div class="menu-desc">Organic turmeric, coconut milk, honey & single-origin espresso</div>
+            <div class="price">$9.50</div>
+          </div>
+        </div>
+        <div class="menu-card reveal zoom-in">
+          <div class="menu-img"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Black Truffle Cappuccino"></div>
+          <div class="menu-info">
+            <div class="badge">SIGNATURE</div>
+            <h3>Black Truffle Cappuccino</h3>
+            <div class="menu-desc">Infused with black truffle oil, velvety foam & cocoa dust</div>
+            <div class="price">$14.00</div>
+          </div>
+        </div>
+        <div class="menu-card reveal zoom-in">
+          <div class="menu-img"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hazelnut Croissant"></div>
+          <div class="menu-info">
+            <div class="badge">PATISSERIE</div>
+            <h3>Hazelnut Praline Croissant</h3>
+            <div class="menu-desc">Flaky french butter dough, hazelnut frangipane, gold leaf finish</div>
+            <div class="price">$8.20</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="gallery">
+    <div class="container">
+      <div class="reveal fade-up">
+        <h2 class="section-title">Visual Poetry</h2>
+        <div class="section-sub">— Interior & moments —</div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal zoom-in"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="elegant interior"><div class="gallery-overlay"><span>Velvet Lounge</span></div></div>
+        <div class="gallery-item reveal zoom-in"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="coffee art"><div class="gallery-overlay"><span>Latte Artistry</span></div></div>
+        <div class="gallery-item reveal zoom-in"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="dessert table"><div class="gallery-overlay"><span>Golden Hour Patisserie</span></div></div>
+        <div class="gallery-item reveal zoom-in"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="outdoor terrace"><div class="gallery-overlay"><span>Private Terrace</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials - Infinite slider (wrapper animated separately) -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="reveal fade-up">
+        <h2 class="section-title">Connoisseur Whispers</h2>
+        <div class="section-sub">— Guest reverence —</div>
+      </div>
+      <div class="testimonial-slider-wrapper reveal fade-up" style="transition-delay: 0.2s;">
+        <div class="testimonial-track" id="testimonialTrack">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Reservation -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-info reveal fade-right">
+          <h3>Reserve the experience</h3>
+          <div class="info-item"><i class="fas fa-map-marker-alt"></i><span>47 Rue des Épicuriens, Paris 75008</span></div>
+          <div class="info-item"><i class="fas fa-phone-alt"></i><span>+33 (0)1 45 67 89 10</span></div>
+          <div class="info-item"><i class="fas fa-envelope"></i><span>reservations@elixircafe.com</span></div>
+          <div class="hours">
+            <p><i class="far fa-clock"></i> <strong>Hours of Opulence</strong></p>
+            <p>Mon – Fri: 8:00 – 23:00</p>
+            <p>Sat – Sun: 9:00 – 00:00</p>
+            <p style="margin-top:12px; font-size:13px;">*Valet parking & private tasting room available</p>
+          </div>
+        </div>
+        <div class="reserve-form reveal fade-left">
+          <h3 style="font-family:'Playfair Display'; margin-bottom:20px;">Secure a Table</h3>
+          <form id="reservationForm">
+            <div class="form-group"><input type="text" id="name" placeholder="Full name" required></div>
+            <div class="form-group"><input type="email" id="email" placeholder="Email address" required></div>
+            <div class="form-group"><input type="tel" id="phone" placeholder="Phone number"></div>
+            <div class="form-group"><input type="date" id="date" required></div>
+            <div class="form-group"><input type="time" id="time" required></div>
+            <div class="form-group"><input type="number" id="guests" placeholder="Number of guests" min="1" max="12" required></div>
+            <div class="form-group"><textarea rows="3" placeholder="Special requests (allergies / occasions)"></textarea></div>
+            <button type="submit" class="btn-primary">REQUEST RESERVATION</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-pinterest-p"></i></a>
+    </div>
+    <div class="copyright">
+      <p>© 2025 ELIXIR — Premium Coffee Atelier. Sip in distinction.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ========== INFINITE TESTIMONIAL SLIDER ==========
+  const testimonialData = [
+    { quote: "Elixir redefines elegance. The attention to detail — from the bone china to the single-origin geisha — transports you to another era.", name: "Victoria Chen", role: "Food Curator" },
+    { quote: "A sanctuary in the city. Their saffron cheesecake paired with aged rum barrel coffee is pure alchemy. Impeccable service.", name: "Marcus Delacroix", role: "Sommelier" },
+    { quote: "The atmosphere whispers luxury. Every corner is curated, and the staff treats you like royalty. My new favorite hideaway.", name: "Olivia Moreau", role: "Lifestyle Editor" },
+    { quote: "The best espresso I've ever tasted. Rich, velvety, and the ambiance makes you feel like you're in a private art gallery.", name: "James Whitmore", role: "Coffee Critic" },
+    { quote: "Exceptional service and divine pastries. The gold leaf croissant is a masterpiece. Will definitely return.", name: "Elena Rossi", role: "Pastry Chef" },
+    { quote: "An unforgettable experience. The attention to every detail makes Elixir truly one of a kind.", name: "Isabelle Moretti", role: "Wine Enthusiast" }
+  ];
+
+  function createTestimonialCard(data) {
+    const card = document.createElement('div');
+    card.className = 'testimonial-card';
+    card.innerHTML = `<i class="fas fa-quote-left"></i><p>"${data.quote}"</p><div class="client"><h4>${data.name}</h4><span>${data.role}</span></div>`;
+    return card;
+  }
+
+  const track = document.getElementById('testimonialTrack');
+  track.innerHTML = '';
+  testimonialData.forEach(data => track.appendChild(createTestimonialCard(data)));
+  const originalCards = Array.from(track.children);
+  // Duplicate three times for seamless infinite loop
+  for (let i = 0; i < 3; i++) {
+    originalCards.forEach(card => track.appendChild(card.cloneNode(true)));
+  }
+
+  // ========== REVEAL ON SCROLL INTERSECTION OBSERVER ==========
+  const revealElements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target); // only animate once
+      }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -60px 0px" });
+  revealElements.forEach(el => observer.observe(el));
+
+  // Mobile Nav
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('active'));
+  });
+
+  // Sticky Header & active link
+  const header = document.getElementById('header');
+  const sections = document.querySelectorAll('section');
+  const navItems = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+    let current = '';
+    sections.forEach(section => {
+      const top = section.offsetTop - 80;
+      const bottom = top + section.offsetHeight;
+      if (window.scrollY >= top && window.scrollY < bottom) current = section.getAttribute('id');
+    });
+    navItems.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+    });
+    if (window.scrollY < 150) document.querySelector('.nav-link[href="#home"]')?.classList.add('active');
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === "#") return;
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        const offset = 72;
+        window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+        if (navLinks.classList.contains('active')) navLinks.classList.remove('active');
+      }
+    });
+  });
+
+  // Reservation form
+  const reservationForm = document.getElementById('reservationForm');
+  reservationForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+    const guests = document.getElementById('guests').value;
+    if (!name || !email || !date || !time || !guests) return alert("Please fill all required fields.");
+    if (!email.includes('@') || !email.includes('.')) return alert("Valid email required.");
+    alert(`✨ Dear ${name}, your reservation for ${guests} guest(s) on ${date} at ${time} has been requested. We'll confirm shortly. — Elixir Concierge`);
+    reservationForm.reset();
+  });
+  const today = new Date().toISOString().split('T')[0];
+  const dateInput = document.getElementById('date');
+  if (dateInput) dateInput.min = today;
+  window.dispatchEvent(new Event('scroll'));
+</script>
+</body>
+</html>
